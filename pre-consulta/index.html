@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F8F5EE">
+<title>Formulário pré-consulta · Dr. Daniel Cardoso de Bastos</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..600;1,500&family=DM+Sans:wght@400..600&display=swap">
+<style>
+:root{--marfim:#F8F5EE;--vinho:#653C47;--dourado:#886434;--taupe:#776963;--marrom:#473A35;--bege:#EEE8DF;
+--vinho-escuro:#54313B;--cartao:#FCFAF6;--linha:#E3DACD;--borda:#8F8079;--erro:#9E2A2B;--alerta:#FBEFEA;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--raio:14px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfim);color:var(--marrom);font-family:var(--sans);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.topo{border-bottom:1px solid var(--linha);background:var(--marfim);position:sticky;top:0;z-index:5}
+.topo__in{display:flex;align-items:center;gap:12px;padding:12px 0 10px}
+.logo{width:44px;height:44px;flex:none}
+.marca__nome{margin:0;font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--vinho);line-height:1.1}
+.marca__crm{margin:0;font-size:.78rem;color:var(--taupe);letter-spacing:.02em}
+.prog{padding:0 0 12px}
+.prog__txt{display:flex;justify-content:space-between;font-size:.78rem;color:var(--taupe);margin-bottom:6px}
+.prog__barra{height:6px;background:var(--bege);border-radius:99px;overflow:hidden}
+.prog__barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vinho),var(--dourado));transition:width .35s ease}
+main{padding:22px 0 120px}
+h1,h2{font-family:var(--serif);color:var(--vinho);font-weight:600;line-height:1.15;margin:0 0 8px}
+[tabindex="-1"]:focus{outline:none}
+h1{font-size:2rem}h2{font-size:1.65rem}
+.sub{color:var(--taupe);margin:0 0 20px}
+.passo{display:none}.passo.ativo{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.passo.ativo{animation:none}.prog__barra span{transition:none}}
+.campo{margin:0 0 18px;border:0;padding:0}
+.campo>label,.campo>legend,.rotulo{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px;padding:0}
+.obr{color:var(--vinho)}
+.dica{font-size:.82rem;color:var(--taupe);margin:-2px 0 8px}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea,select{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:10px;background:var(--cartao);font-size:1rem;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.opc input:focus-visible+span{outline:3px solid rgba(136,100,52,.45);outline-offset:2px;border-color:var(--dourado)}
+.linha2{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:520px){.linha2{grid-template-columns:1fr 1fr}}
+.opcs{display:grid;gap:8px}
+.opcs.chips{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.opc{position:relative;display:block;cursor:pointer}
+.opc input{position:absolute;opacity:0;width:1px;height:1px}
+.opc span{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 14px;border:1px solid var(--linha);border-radius:10px;background:var(--cartao);transition:border-color .15s,background .15s}
+.opc span::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--borda);border-radius:50%;background:#fff}
+.opc input[type=checkbox]+span::before{border-radius:5px}
+.opc input:checked+span{border-color:var(--vinho);background:#F4ECEA}
+.opc input:checked+span::before{border-color:var(--vinho);background:var(--vinho);box-shadow:inset 0 0 0 3px #fff}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;margin:0 0 18px}
+.aviso{background:var(--alerta);border:1px solid #E5C4BC;border-left:4px solid var(--erro);border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:.93rem}
+.aviso strong{color:var(--erro)}
+.aviso a,.cartao a{color:var(--vinho);font-weight:600}
+.nota{background:var(--bege);border-radius:10px;padding:12px 14px;font-size:.9rem;margin:0 0 18px}
+.erro{color:var(--erro);font-size:.85rem;margin-top:6px;display:none}
+.invalido .erro{display:block}
+.invalido input,.invalido textarea,.invalido .opc span{border-color:var(--erro)}
+.escala{display:flex;align-items:center;gap:12px}
+.escala input{flex:1;accent-color:var(--vinho);height:32px}
+.escala output{min-width:3.2em;text-align:center;font-weight:600;font-size:1.2rem;color:var(--vinho)}
+.lista-intro{padding-left:1.1em;margin:8px 0 0}.lista-intro li{margin:4px 0}
+.acoes{position:fixed;left:0;right:0;bottom:0;background:rgba(248,245,238,.96);border-top:1px solid var(--linha);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+.acoes .wrap{display:flex;gap:10px}
+.btn{flex:1;min-height:50px;border-radius:12px;border:1px solid var(--vinho);background:var(--vinho);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+.btn:hover{background:var(--vinho-escuro)}
+.btn--sec{flex:0 0 auto;padding:0 18px;background:transparent;color:var(--vinho)}
+.btn--sec:hover{background:var(--bege)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.rev{margin:0 0 14px}.rev h3{font-family:var(--serif);font-size:1.25rem;color:var(--vinho);margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.rev h3 button{font-family:var(--sans);font-size:.85rem;background:none;border:0;color:var(--dourado);text-decoration:underline;cursor:pointer;padding:6px}
+.rev dl{margin:6px 0 0;display:grid;gap:6px}.rev dt{font-size:.8rem;color:var(--taupe)}.rev dd{margin:0 0 4px;white-space:pre-wrap;word-break:break-word}
+.oculto{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sucesso{text-align:center;padding-top:30px}.sucesso .logo{width:72px;height:72px;margin:0 auto 14px}
+.intro{position:relative;margin:0 0 18px;border-radius:var(--raio);overflow:hidden;background:var(--bege);aspect-ratio:16/9}
+.intro video{display:block;width:100%;height:100%;object-fit:cover}
+.som{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(71,58,53,.72);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer}
+.som svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rodape{font-size:.78rem;color:var(--taupe);text-align:center;margin-top:28px}
+/* ===== Alinhado ao visual da página de agendamento (index.html) ===== */
+:root{--borda-suave:#D9CFC2;--sombra:0 1px 2px rgba(71,58,53,.05),0 18px 40px -22px rgba(71,58,53,.28)}
+.topo{border-bottom:0}.topo__in{position:relative}
+.topo__in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--dourado),rgba(136,100,52,.15) 70%,transparent)}
+.marca__nome{color:var(--marrom)}
+.hero{background:linear-gradient(180deg,#3D2A2F 0%,#54313B 100%);color:var(--marfim);margin:-22px -18px 22px;padding:22px 18px 30px;border-radius:0 0 28px 28px}
+.hero .intro{margin-bottom:22px;box-shadow:0 18px 40px -20px rgba(0,0,0,.55)}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado);display:flex;align-items:center;gap:10px;margin:0}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--dourado)}
+.hero h1{color:var(--marfim);font-size:clamp(2.35rem,9.5vw,3.4rem);line-height:1;letter-spacing:-.01em;margin:10px 0 12px}
+.hero .sub{color:#E9DFD9;margin:0;font-size:1.05rem}
+.passo:not(.sucesso):not(.boasvindas){background:var(--cartao);border:1px solid var(--linha);border-radius:22px;box-shadow:var(--sombra);padding:22px 16px 26px}
+.cartao{border-radius:var(--raio);background:var(--marfim)}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea,select{min-height:52px;padding:12px 16px;border-radius:12px;background:var(--marfim);font-size:1.0625rem;-webkit-appearance:none;appearance:none}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--vinho);outline-offset:1px;border-color:var(--vinho)}
+.opc span{border-color:var(--borda-suave);background:var(--marfim);border-radius:var(--raio);font-weight:500}
+.opc:hover input:not(:checked)+span{border-color:var(--dourado);background:var(--cartao)}
+.opc input:checked+span{background:var(--vinho);border-color:var(--vinho);color:var(--marfim);box-shadow:0 10px 20px -12px rgba(101,60,71,.8)}
+.opc input:checked+span::before{border-color:var(--marfim);background:var(--marfim);box-shadow:inset 0 0 0 3px var(--vinho)}
+.opc input:checked+span .obr{color:var(--marfim)}
+.btn{min-height:56px;border-radius:var(--raio);border:0;color:var(--marfim);font-size:1.0625rem;letter-spacing:.01em;box-shadow:0 14px 26px -16px rgba(101,60,71,.9)}
+.btn--sec{border:1px solid var(--vinho);box-shadow:none;color:var(--vinho)}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <div class="topo__in">
+      <img class="logo" src="logo.svg" alt="Monograma DB" width="44" height="44">
+      <div><p class="marca__nome">Dr. Daniel Cardoso de Bastos</p><p class="marca__crm">CRM-SP 239894 · Clínico Geral</p></div>
+    </div>
+    <div class="prog" id="prog" aria-hidden="false">
+      <div class="prog__txt"><span id="progEtapa">Início</span><span id="progNum"></span></div>
+      <div class="prog__barra" role="progressbar" aria-label="Progresso da pré-consulta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBar"><span></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="conteudo">
+<form name="pre-consulta" id="form" method="POST" data-netlify="true" netlify-honeypot="empresa" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="form-name" value="pre-consulta">
+<p class="oculto"><label>Não preencha: <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="idade_calculada" id="idade_calculada">
+<input type="hidden" name="sinais_alerta_marcados" id="sinais_alerta_marcados">
+
+<!-- 0 · Boas-vindas -->
+<section class="passo boasvindas" data-titulo="Início" aria-labelledby="t0">
+  <div class="hero">
+  <div class="intro"><video id="intro" muted loop playsinline preload="metadata" poster="intro-poster.jpg" aria-label="Vídeo de apresentação com o monograma DB">
+    <source src="intro.webm" type="video/webm"><source src="intro.mp4" type="video/mp4"></video>
+    <button type="button" class="som" id="som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="somX" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ativar som</span></button></div>
+  <p class="eyebrow">Antes da teleconsulta</p>
+  <h1 id="t0" tabindex="-1">Formulário <span style="white-space:nowrap">pré-consulta</span></h1>
+  <p class="sub">Para aproveitarmos bem o tempo, peço que você preencha antes esta ficha rápida.</p>
+  </div>
+  <div class="aviso" role="note"><strong>Isto não é atendimento de urgência.</strong> As respostas são lidas só antes da consulta marcada. Em caso de dor no peito, falta de ar intensa, desmaio, sangramento importante ou outra emergência, ligue <a href="tel:192">192 (SAMU)</a> ou procure o pronto-socorro mais próximo. Se estiver em sofrimento emocional ou pensando em se machucar, ligue <a href="tel:188">188 (CVV)</a>, 24 horas e gratuito.</div>
+  <div class="cartao">
+    <strong>Como funciona</strong>
+    <ul class="lista-intro">
+      <li>9 etapas curtas. Campos com <span class="obr">*</span> são obrigatórios.</li>
+      <li>Suas respostas ficam salvas neste aparelho enquanto você preenche. Pode fechar e voltar depois.</li>
+      <li>No final você revisa tudo antes de enviar.</li>
+      <li>Somente o Dr. Daniel tem acesso às respostas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 1 · Identificação -->
+<section class="passo" data-titulo="Identificação" aria-labelledby="t1">
+  <h2 id="t1" tabindex="-1">Identificação</h2>
+  <p class="sub">Seus dados para o prontuário e para os documentos da consulta.</p>
+  <div class="campo" data-req><label for="nome">Nome completo <span class="obr">*</span></label><input type="text" id="nome" name="nome" autocomplete="name" required><p class="erro">Informe seu nome completo.</p></div>
+  <div class="linha2">
+    <div class="campo" data-req><label for="nascimento">Data de nascimento <span class="obr">*</span></label><input type="date" id="nascimento" name="nascimento" autocomplete="bday" required><p class="erro">Informe uma data de nascimento válida.</p></div>
+    <div class="campo" data-req><label for="cpf">CPF <span class="obr">*</span></label><input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required data-cpf><p class="erro">Informe um CPF válido.</p></div>
+  </div>
+  <div class="linha2">
+    <div class="campo"><label for="data_consulta">Data da teleconsulta marcada</label><input type="date" id="data_consulta" name="data_consulta"></div>
+    <div class="campo"><label for="hora_consulta">Horário marcado</label><input type="text" id="hora_consulta" name="hora_consulta" inputmode="numeric" placeholder="Ex.: 14:30" maxlength="5"></div>
+  </div>
+  <fieldset class="campo"><legend>Sexo / como se identifica</legend>
+    <div class="opcs chips">
+      <label class="opc"><input type="radio" name="sexo" value="Feminino"><span>Feminino</span></label>
+      <label class="opc"><input type="radio" name="sexo" value="Masculino"><span>Masculino</span></label>
+      <label class="opc"><input type="radio" name="sexo" value="Outro"><span>Outro</span></label>
+      <label class="opc"><input type="radio" name="sexo" value="Prefiro não informar"><span>Prefiro não informar</span></label>
+    </div></fieldset>
+  <div id="blocoResp" class="oculto">
+    <div class="nota">Pacientes menores de 18 anos precisam de um responsável presente durante a teleconsulta.</div>
+    <div class="linha2">
+      <div class="campo" data-req-cond><label for="resp_nome">Nome do responsável <span class="obr">*</span></label><input type="text" id="resp_nome" name="responsavel_nome"><p class="erro">Informe o nome do responsável.</p></div>
+      <div class="campo" data-req-cond><label for="resp_tel">Telefone do responsável <span class="obr">*</span></label><input type="tel" id="resp_tel" name="responsavel_telefone" inputmode="tel" data-tel><p class="erro">Informe um telefone com DDD.</p></div>
+    </div>
+  </div>
+  <div class="linha2">
+    <div class="campo" data-req><label for="whatsapp">Telefone / WhatsApp <span class="obr">*</span></label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required data-tel><p class="erro">Informe um telefone com DDD.</p></div>
+    <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email"><p class="erro">Confira o e-mail.</p></div>
+  </div>
+  <p class="rotulo" style="margin-top:4px">Endereço <span class="obr">*</span></p>
+  <p class="dica">Necessário para receitas e atestados.</p>
+  <div class="linha2">
+    <div class="campo" data-req><label for="cep">CEP</label><input type="text" id="cep" name="cep" autocomplete="postal-code" inputmode="numeric" placeholder="00000-000" required><p class="erro">Informe o CEP.</p></div>
+    <div class="campo" data-req><label for="cidade">Cidade / UF</label><input type="text" id="cidade" name="cidade_uf" autocomplete="address-level2" placeholder="Ex.: Arujá/SP" required><p class="erro">Informe cidade e UF.</p></div>
+  </div>
+  <div class="campo" data-req><label for="rua">Rua e número</label><input type="text" id="rua" name="rua_numero" autocomplete="address-line1" required><p class="erro">Informe rua e número.</p></div>
+  <div class="linha2">
+    <div class="campo"><label for="compl">Complemento</label><input type="text" id="compl" name="complemento" autocomplete="address-line2"></div>
+    <div class="campo" data-req><label for="bairro">Bairro</label><input type="text" id="bairro" name="bairro" required><p class="erro">Informe o bairro.</p></div>
+  </div>
+</section>
+
+<!-- 2 · Motivo -->
+<section class="passo" data-titulo="Motivo da consulta" aria-labelledby="t2">
+  <h2 id="t2" tabindex="-1">Motivo da consulta</h2>
+  <p class="sub">Conte com suas palavras. Não precisa usar termos médicos.</p>
+  <div class="campo" data-req><label for="motivo">Qual é o principal motivo desta consulta? <span class="obr">*</span></label><textarea id="motivo" name="motivo" maxlength="2000" required></textarea><p class="erro">Descreva o motivo da consulta.</p></div>
+  <fieldset class="campo"><legend>Esta consulta é</legend>
+    <div class="opcs">
+      <label class="opc"><input type="radio" name="tipo_consulta" value="Primeira vez com este profissional"><span>Primeira vez com o Dr. Daniel</span></label>
+      <label class="opc"><input type="radio" name="tipo_consulta" value="Retorno / acompanhamento"><span>Retorno / acompanhamento</span></label>
+      <label class="opc"><input type="radio" name="tipo_consulta" value="Avaliação de exames"><span>Avaliação de exames</span></label>
+      <label class="opc"><input type="radio" name="tipo_consulta" value="Renovação de receita"><span>Renovação de receita</span></label>
+      <label class="opc"><input type="radio" name="tipo_consulta" value="Atestado / documento"><span>Atestado / documento</span></label>
+    </div></fieldset>
+</section>
+
+<!-- 3 · Sintomas -->
+<section class="passo" data-titulo="Sintomas atuais" aria-labelledby="t3">
+  <h2 id="t3" tabindex="-1">Sintomas atuais</h2>
+  <p class="sub">Se não tem sintomas (por exemplo, renovação de receita), pode pular esta etapa.</p>
+  <div class="campo"><label for="duracao">Há quanto tempo começaram os sintomas?</label><p class="dica">Ex.: hoje, 2 dias, 1 semana, 3 meses.</p><input type="text" id="duracao" name="inicio_sintomas"></div>
+  <fieldset class="campo"><legend>Sente dor agora?</legend>
+    <div class="opcs chips">
+      <label class="opc"><input type="radio" name="tem_dor" value="Não"><span>Não</span></label>
+      <label class="opc"><input type="radio" name="tem_dor" value="Sim"><span>Sim</span></label>
+    </div></fieldset>
+  <div class="campo oculto" id="blocoDor"><label for="dor">Intensidade da dor agora</label><p class="dica">0 = sem dor · 10 = pior dor imaginável</p>
+    <div class="escala"><input type="range" id="dor" name="dor_0a10" min="0" max="10" step="1" value="0" aria-describedby="dorOut"><output id="dorOut" for="dor">0</output></div></div>
+  <fieldset class="campo"><legend>Você está sentindo algum destes sinais agora?</legend>
+    <div class="opcs chips" id="sinais">
+      <label class="opc"><input type="checkbox" name="sinais_agora" value="Febre"><span>Febre</span></label>
+      <label class="opc"><input type="checkbox" name="sinais_agora" value="Falta de ar" data-alerta><span>Falta de ar</span></label>
+      <label class="opc"><input type="checkbox" name="sinais_agora" value="Dor no peito" data-alerta><span>Dor no peito</span></label>
+      <label class="opc"><input type="checkbox" name="sinais_agora" value="Tontura ou desmaio" data-alerta><span>Tontura ou desmaio</span></label>
+      <label class="opc"><input type="checkbox" name="sinais_agora" value="Náusea ou vômitos"><span>Náusea ou vômitos</span></label>
+      <label class="opc"><input type="checkbox" name="sinais_agora" value="Nenhum desses" data-nenhum><span>Nenhum desses</span></label>
+    </div></fieldset>
+  <div class="aviso oculto" id="alertaSinais" role="alert"><strong>Atenção:</strong> falta de ar, dor no peito, tontura ou desmaio podem precisar de avaliação imediata. Se estiverem fortes, piorando ou começaram de repente, não espere a teleconsulta: ligue <a href="tel:192">192</a> ou vá ao pronto-socorro agora.</div>
+  <div class="campo"><label for="piora">Algo piora ou melhora os sintomas? O que você já tentou?</label><textarea id="piora" name="piora_melhora" maxlength="2000"></textarea></div>
+</section>
+
+<!-- 4 · Histórico -->
+<section class="passo" data-titulo="Histórico de saúde" aria-labelledby="t4">
+  <h2 id="t4" tabindex="-1">Histórico de saúde</h2>
+  <fieldset class="campo" data-req-radio="doenca"><legend>Você tem alguma doença ou condição diagnosticada? <span class="obr">*</span></legend>
+    <div class="opcs chips">
+      <label class="opc"><input type="radio" name="doenca" value="Sim"><span>Sim</span></label>
+      <label class="opc"><input type="radio" name="doenca" value="Não"><span>Não</span></label>
+    </div><p class="erro">Escolha uma opção.</p></fieldset>
+  <div class="campo oculto" id="blocoDoenca" data-req-cond><label for="doencas">Quais? <span class="obr">*</span></label><p class="dica">Ex.: pressão alta, diabetes, asma, tireoide.</p><textarea id="doencas" name="doencas_quais" maxlength="2000"></textarea><p class="erro">Conte quais são.</p></div>
+  <div class="campo"><label for="cirurgias">Já fez alguma cirurgia ou internação importante?</label><p class="dica">Qual e quando, se lembrar.</p><textarea id="cirurgias" name="cirurgias_internacoes" maxlength="2000"></textarea></div>
+</section>
+
+<!-- 5 · Medicamentos e alergias -->
+<section class="passo" data-titulo="Medicamentos e alergias" aria-labelledby="t5">
+  <h2 id="t5" tabindex="-1">Medicamentos e alergias</h2>
+  <div class="campo" data-req id="campoMeds"><label for="meds">Quais medicamentos você usa atualmente? <span class="obr">*</span></label><p class="dica">Nome, dose e horário. Inclua anticoncepcional, vitaminas e remédios naturais.</p><textarea id="meds" name="medicamentos" maxlength="2000" required></textarea>
+    <label class="opc" style="margin-top:8px"><input type="checkbox" id="semMeds"><span>Não uso nenhum medicamento</span></label><p class="erro">Liste seus medicamentos ou marque "Não uso nenhum medicamento".</p></div>
+  <fieldset class="campo" data-req-radio="alergia"><legend>Você tem alergia a algum medicamento ou substância? <span class="obr">*</span></legend>
+    <div class="opcs chips">
+      <label class="opc"><input type="radio" name="alergia" value="Sim"><span>Sim</span></label>
+      <label class="opc"><input type="radio" name="alergia" value="Não"><span>Não</span></label>
+      <label class="opc"><input type="radio" name="alergia" value="Não sei"><span>Não sei</span></label>
+    </div><p class="erro">Escolha uma opção.</p></fieldset>
+  <div class="campo oculto" id="blocoAlergia" data-req-cond><label for="alergias">A quê e o que acontece? <span class="obr">*</span></label><textarea id="alergias" name="alergia_detalhe" maxlength="2000"></textarea><p class="erro">Conte a que você tem alergia.</p></div>
+</section>
+
+<!-- 6 · Hábitos -->
+<section class="passo" data-titulo="Hábitos de vida" aria-labelledby="t6">
+  <h2 id="t6" tabindex="-1">Hábitos de vida</h2>
+  <fieldset class="campo"><legend>Fuma?</legend><div class="opcs chips">
+    <label class="opc"><input type="radio" name="fuma" value="Não"><span>Não</span></label>
+    <label class="opc"><input type="radio" name="fuma" value="Sim"><span>Sim</span></label>
+    <label class="opc"><input type="radio" name="fuma" value="Ex-fumante"><span>Ex-fumante</span></label></div></fieldset>
+  <fieldset class="campo"><legend>Bebida alcoólica?</legend><div class="opcs chips">
+    <label class="opc"><input type="radio" name="alcool" value="Não"><span>Não</span></label>
+    <label class="opc"><input type="radio" name="alcool" value="Socialmente"><span>Socialmente</span></label>
+    <label class="opc"><input type="radio" name="alcool" value="Com frequência"><span>Com frequência</span></label></div></fieldset>
+  <fieldset class="campo" id="blocoGravidez"><legend>Está grávida ou com suspeita de gravidez?</legend><div class="opcs chips">
+    <label class="opc"><input type="radio" name="gravidez" value="Não"><span>Não</span></label>
+    <label class="opc"><input type="radio" name="gravidez" value="Sim"><span>Sim</span></label>
+    <label class="opc"><input type="radio" name="gravidez" value="Suspeita"><span>Suspeita</span></label>
+    <label class="opc"><input type="radio" name="gravidez" value="Não se aplica"><span>Não se aplica</span></label></div></fieldset>
+</section>
+
+<!-- 7 · Preparação -->
+<section class="passo" data-titulo="Preparação para a chamada" aria-labelledby="t7">
+  <h2 id="t7" tabindex="-1">Preparação para a chamada</h2>
+  <div class="nota"><strong>Lembrete:</strong> tenha à mão durante a consulta seus laudos, resultados de exames e documentos importantes: documento com foto, carteirinha do convênio e receitas ou atestados anteriores. O médico pode precisar vê-los para avaliar, prescrever ou emitir documentos.</div>
+  <fieldset class="campo"><legend>No horário da consulta, você terá</legend><div class="opcs">
+    <label class="opc"><input type="checkbox" name="preparacao" value="Internet estável"><span>Internet estável</span></label>
+    <label class="opc"><input type="checkbox" name="preparacao" value="Câmera e microfone funcionando"><span>Câmera e microfone funcionando</span></label>
+    <label class="opc"><input type="checkbox" name="preparacao" value="Local privado e silencioso"><span>Local privado e silencioso</span></label>
+    <label class="opc"><input type="checkbox" name="preparacao" value="Laudos e documentos importantes em mãos"><span>Laudos e documentos importantes em mãos</span></label>
+    <label class="opc"><input type="checkbox" name="preparacao" value="Exames e receitas recentes em mãos"><span>Exames e receitas recentes em mãos</span></label></div></fieldset>
+  <div class="campo"><label for="anexo">Anexar laudo, exame ou documento (opcional)</label><p class="dica">Um arquivo PDF ou foto, até 8 MB. Se tiver vários, mostre na chamada.</p><input type="file" id="anexo" name="anexo" accept=".pdf,image/*"><p class="erro">O arquivo passa de 8 MB.</p></div>
+  <div class="campo"><label for="perguntas">O que você não quer esquecer de perguntar ao médico?</label><textarea id="perguntas" name="perguntas_ao_medico" maxlength="2000"></textarea></div>
+</section>
+
+<!-- 8 · Consentimento -->
+<section class="passo" data-titulo="Consentimento" aria-labelledby="t8">
+  <h2 id="t8" tabindex="-1">Consentimento</h2>
+  <div class="cartao" style="font-size:.92rem">
+    <strong>Privacidade dos seus dados (LGPD)</strong>
+    <p style="margin:6px 0 0">As respostas incluem dados de saúde, que a Lei nº 13.709/2018 (LGPD) trata como dados sensíveis. Elas são usadas <strong>exclusivamente para preparar a sua consulta</strong> e ficam sob sigilo médico. <strong>Somente o Dr. Daniel tem acesso</strong>; não são compartilhadas com secretaria, terceiros nem usadas para publicidade. Você pode pedir acesso, correção ou exclusão pelo WhatsApp oficial <a href="https://wa.me/5511926915324">(11) 92691-5324</a>.</p>
+  </div>
+  <div class="campo" data-req-check><label class="opc"><input type="checkbox" name="consentimento_lgpd" value="Sim" required><span>Autorizo o uso dos meus dados de saúde para preparar a consulta, nos termos acima. <span class="obr">*</span></span></label><p class="erro">É preciso autorizar para enviar.</p></div>
+  <div class="campo" data-req-check><label class="opc"><input type="checkbox" name="consentimento_telemedicina" value="Sim" required><span>Confirmo que as informações são verdadeiras e concordo em realizar a consulta por telemedicina, ciente de que, se necessário, poderei ser orientado a um atendimento presencial. <span class="obr">*</span></span></label><p class="erro">É preciso confirmar para enviar.</p></div>
+</section>
+
+<!-- 9 · Revisão -->
+<section class="passo" data-titulo="Revisão" aria-labelledby="t9">
+  <h2 id="t9" tabindex="-1">Revise suas respostas</h2>
+  <p class="sub">Confira antes de enviar. Toque em “Editar” para corrigir uma etapa.</p>
+  <div id="revisao"></div>
+  <p class="erro" id="erroEnvio" role="alert" style="display:none"></p>
+</section>
+
+<!-- 10 · Enviado -->
+<section class="passo sucesso" data-titulo="Enviado" aria-labelledby="t10">
+  <img class="logo" src="logo.svg" alt="" width="72" height="72">
+  <h2 id="t10" tabindex="-1">Recebemos suas respostas</h2>
+  <p class="sub">Obrigado. O Dr. Daniel vai ler antes da sua teleconsulta. Nos vemos na chamada.</p>
+  <div class="aviso" style="text-align:left">Em caso de emergência, não espere a consulta: ligue <a href="tel:192">192 (SAMU)</a> ou procure o pronto-socorro. Apoio emocional: <a href="tel:188">188 (CVV)</a>.</div>
+  <p>Dúvidas sobre o horário? Fale no WhatsApp oficial: <a href="https://wa.me/5511926915324" style="color:var(--vinho);font-weight:600">(11) 92691-5324</a></p>
+</section>
+</form>
+<p class="rodape">Dr. Daniel Cardoso de Bastos · CRM-SP 239894 · Clínico Geral<br>Respostas protegidas por sigilo médico.</p>
+</main>
+
+<nav class="acoes" id="acoes" aria-label="Navegação do formulário"><div class="wrap">
+  <button type="button" class="btn btn--sec" id="voltar">Voltar</button>
+  <button type="button" class="btn" id="avancar">Começar</button>
+</div></nav>
+
+<script>
+(function(){
+var KEY='preconsulta-dr-daniel-v1';
+var form=document.getElementById('form');
+var passos=[].slice.call(document.querySelectorAll('.passo'));
+var ULT=passos.length-2, REV=ULT, FIM=passos.length-1; // índice da revisão e do sucesso
+var atual=0;
+var $=function(id){return document.getElementById(id)};
+
+function idade(){var v=$('nascimento').value;if(!v)return null;var n=new Date(v+'T12:00:00'),h=new Date();var a=h.getFullYear()-n.getFullYear();var m=h.getMonth()-n.getMonth();if(m<0||(m===0&&h.getDate()<n.getDate()))a--;return a}
+function radio(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+function mostra(el,on){el.classList.toggle('oculto',!on)}
+
+function condicionais(){
+  var a=idade(); $('idade_calculada').value=a==null?'':a;
+  mostra($('blocoResp'),a!=null&&a>=0&&a<18);
+  mostra($('blocoDoenca'),radio('doenca')==='Sim');
+  mostra($('blocoAlergia'),radio('alergia')==='Sim');
+  mostra($('blocoDor'),radio('tem_dor')==='Sim');
+  mostra($('blocoGravidez'),radio('sexo')!=='Masculino');
+  var al=[].slice.call(form.querySelectorAll('#sinais input[data-alerta]:checked')).map(function(i){return i.value});
+  $('sinais_alerta_marcados').value=al.join(', ');
+  mostra($('alertaSinais'),al.length>0);
+  var sm=$('semMeds').checked; $('meds').disabled=sm; if(sm)$('meds').value='Nenhum';
+}
+$('dor').addEventListener('input',function(){$('dorOut').value=this.value});
+$('sinais').addEventListener('change',function(e){var t=e.target;if(!t.checked)return;
+  if(t.hasAttribute('data-nenhum'))[].forEach.call(this.querySelectorAll('input:not([data-nenhum])'),function(i){i.checked=false});
+  else this.querySelector('[data-nenhum]').checked=false;});
+$('semMeds').addEventListener('change',function(){if(!this.checked&&$('meds').value==='Nenhum')$('meds').value=''});
+
+// máscara de telefone, CEP e CPF
+function mascTel(v){v=v.replace(/\D/g,'').slice(0,13);if(v.length>11&&v.indexOf('55')===0)v=v.slice(2);if(v.length<=2)return v.length?'('+v:'';if(v.length<=6)return '('+v.slice(0,2)+') '+v.slice(2);if(v.length<=10)return '('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7,11)}
+function mascCPF(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length<=3)return v;if(v.length<=6)return v.slice(0,3)+'.'+v.slice(3);if(v.length<=9)return v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);return v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9)}
+function cpfValido(v){var s=v.replace(/\D/g,'');if(s.length!==11||/^(\d)\1{10}$/.test(s))return false;function dig(b){var soma=0,i=0;for(;i<b.length;i++)soma+=parseInt(b[i],10)*(b.length+1-i);var r=(soma*10)%11;return r===10?0:r}return dig(s.slice(0,9))===parseInt(s[9],10)&&dig(s.slice(0,10))===parseInt(s[10],10)}
+[].forEach.call(form.querySelectorAll('[data-tel]'),function(i){i.addEventListener('input',function(){this.value=mascTel(this.value)})});
+[].forEach.call(form.querySelectorAll('[data-cpf]'),function(i){i.addEventListener('input',function(){this.value=mascCPF(this.value)})});
+$('cep').addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,8);this.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v});
+
+// autosave
+function salvar(){var o={};[].forEach.call(form.elements,function(e){if(!e.name||e.type==='file'||e.type==='hidden'||e.name==='empresa')return;
+  if(e.type==='checkbox'){o[e.name]=o[e.name]||[];if(e.checked)o[e.name].push(e.value)}else if(e.type==='radio'){if(e.checked)o[e.name]=e.value}else o[e.name]=e.value});
+  o.__semMeds=$('semMeds').checked;o.__passo=atual;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
+function carregar(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}if(!o)return 0;
+  [].forEach.call(form.elements,function(e){if(!e.name||!(e.name in o)||e.type==='file'||e.type==='hidden')return;var v=o[e.name];
+    if(e.type==='checkbox')e.checked=Array.isArray(v)&&v.indexOf(e.value)>-1;else if(e.type==='radio')e.checked=v===e.value;else e.value=v});
+  $('semMeds').checked=!!o.__semMeds;$('dorOut').value=$('dor').value;return Math.min(o.__passo||0,REV)}
+form.addEventListener('input',function(){condicionais();salvar()});
+form.addEventListener('change',function(e){condicionais();salvar();var c=e.target.closest('.campo');if(c&&c.classList.contains('invalido'))validaCampo(c)});
+
+// validação
+function visivel(el){return !el.closest('.oculto')}
+function validaCampo(c){var ok=true;
+  if(c.hasAttribute('data-req-radio'))ok=!!radio(c.getAttribute('data-req-radio'));
+  else if(c.hasAttribute('data-req-check'))ok=c.querySelector('input').checked;
+  else{var i=c.querySelector('input:not([type=checkbox]),textarea');if(!i)return true;var v=i.value.trim();
+    if(c.hasAttribute('data-req')||c.hasAttribute('data-req-cond'))ok=v.length>0;
+    if(ok&&i.hasAttribute('data-tel')&&v)ok=v.replace(/\D/g,'').length>=10;
+    if(ok&&i.hasAttribute('data-cpf'))ok=cpfValido(v);
+    if(ok&&i.type==='email'&&v)ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(ok&&i.id==='nascimento'){var a=idade();ok=a!=null&&a>=0&&a<120}
+    if(ok&&i.id==='cep')ok=v.replace(/\D/g,'').length===8;
+    if(ok&&i.id==='nome')ok=v.split(/\s+/).length>=2;
+    if(ok&&i.type==='file'&&i.files[0]){var f=i.files[0],er=c.querySelector('.erro');var tipoOk=/^(application\/pdf|image\/(jpeg|png|webp|heic|heif|gif))$/i.test(f.type)||/\.(pdf|jpe?g|png|webp|heic|heif|gif)$/i.test(f.name);
+      if(!tipoOk){ok=false;er.textContent='Envie apenas PDF ou foto (JPG, PNG, HEIC).'}else if(f.size>8*1024*1024){ok=false;er.textContent='O arquivo passa de 8 MB.'}}}
+  c.classList.toggle('invalido',!ok);var inp=c.querySelector('input,textarea');if(inp)inp.setAttribute('aria-invalid',!ok);return ok}
+function validaPasso(n){var bad=null;[].forEach.call(passos[n].querySelectorAll('.campo'),function(c){if(!visivel(c))return;if(!validaCampo(c)&&!bad)bad=c});
+  if(bad){var f=bad.querySelector('input,textarea');bad.scrollIntoView({block:'center',behavior:'smooth'});if(f)setTimeout(function(){f.focus({preventScroll:true})},250);return false}return true}
+
+// revisão
+function texto(n){return (n||'').trim()}
+function revisao(){var h='';passos.slice(1,REV).forEach(function(p,ix){var linhas='';
+  [].forEach.call(p.querySelectorAll('.campo'),function(c){if(!visivel(c))return;var lab=c.querySelector('label,legend');if(!lab)return;
+    var t=lab.cloneNode(true);[].forEach.call(t.querySelectorAll('.obr,input,.dica'),function(x){x.remove()});var nomeCampo=texto(t.textContent).replace(/\s+\*$/,'');
+    var vals=[].slice.call(c.querySelectorAll('input,textarea')).filter(function(i){return i.type!=='checkbox'&&i.type!=='radio'?true:i.checked}).map(function(i){
+      if(i.type==='file')return i.files[0]?i.files[0].name:'';if(i.type==='date'&&i.value)return i.value.split('-').reverse().join('/');if(i.type==='checkbox'&&!i.name)return 'Não uso medicamentos';if(i.type==='checkbox'&&i.closest('[data-req-check]'))return 'Sim';return i.value}).filter(Boolean);
+    if(c.querySelector('input[type=range]'))vals=[$('dor').value+' de 10'];
+    if(c.id==='campoMeds')vals=[$('meds').value];
+    if(!c.hasAttribute('data-req-check')&&c.querySelector('[data-req-check]'))return;
+    var esc=function(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+    linhas+='<dt>'+esc(nomeCampo)+'</dt><dd>'+(vals.length?esc(vals.join(', ')):'<span style="color:var(--taupe)">Não respondido</span>')+'</dd>';});
+  h+='<div class="cartao rev"><h3>'+p.getAttribute('data-titulo')+'<button type="button" data-ir="'+(ix+1)+'">Editar</button></h3><dl>'+linhas+'</dl></div>';});
+  $('revisao').innerHTML=h;}
+$('revisao').addEventListener('click',function(e){var b=e.target.closest('[data-ir]');if(b)ir(+b.getAttribute('data-ir'))});
+
+function ir(n){atual=n;passos.forEach(function(p,i){p.classList.toggle('ativo',i===n)});
+  if(n===REV)revisao();
+  var pct=n>=FIM?100:Math.round(n/REV*100);$('progBar').firstElementChild.style.width=pct+'%';$('progBar').setAttribute('aria-valuenow',pct);
+  $('progEtapa').textContent=passos[n].getAttribute('data-titulo');$('progNum').textContent=(n>0&&n<REV)?'Etapa '+n+' de '+(REV-1):'';
+  $('voltar').classList.toggle('oculto',n===0);$('acoes').classList.toggle('oculto',n===FIM);
+  $('avancar').textContent=n===0?'Começar':n===REV?'Enviar respostas':n===REV-1?'Revisar respostas':'Continuar';
+  if(n===0)tocar();else{v.pause();if(!v.muted)som.click()}
+  window.scrollTo(0,0);var t=passos[n].querySelector('[tabindex="-1"]');if(t)t.focus({preventScroll:true});if(n<FIM)salvar();}
+$('voltar').addEventListener('click',function(){if(atual>0)ir(atual-1)});
+$('avancar').addEventListener('click',function(){if(atual===REV)return enviar();if(atual>0&&!validaPasso(atual))return;ir(atual+1)});
+
+function enviar(){for(var i=1;i<REV;i++){if(!validaPasso(i)){ir(i);validaPasso(i);return}}
+  var b=$('avancar');b.disabled=true;b.textContent='Enviando…';$('erroEnvio').style.display='none';
+  $('meds').disabled=false;var fd=new FormData(form);condicionais();
+  // não envia campos de blocos ocultos
+  [].forEach.call(form.querySelectorAll('.oculto input,.oculto textarea'),function(i){if(i.name&&i.name!=='empresa')fd.delete(i.name)});
+  fetch('/pre-consulta/',{method:'POST',body:fd}).then(function(r){if(!r.ok)throw new Error(r.status);
+    try{localStorage.removeItem(KEY)}catch(_){}form.reset();ir(FIM);
+  }).catch(function(){var e=$('erroEnvio');e.textContent='Não foi possível enviar agora. Suas respostas continuam salvas neste aparelho; confira a internet e tente de novo.';e.style.display='block';
+  }).finally(function(){b.disabled=false;if(atual===REV)b.textContent='Enviar respostas'});}
+
+var v=$('intro'),som=$('som');
+var leve=window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+function tocar(){if(!leve){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
+som.addEventListener('click',function(){v.muted=!v.muted;som.setAttribute('aria-pressed',String(!v.muted));som.querySelector('span').textContent=v.muted?'Ativar som':'Desativar som';$('somX').style.display=v.muted?'':'none';if(!v.muted)v.play()});
+var inicio=carregar();condicionais();ir(inicio);
+})();
+</script>
+</body>
+</html>

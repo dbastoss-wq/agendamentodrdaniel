@@ -1,0 +1,87 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Painel · Pré-consultas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400..600&display=swap">
+<style>
+:root{--iv:#F8F5EE;--wine:#653C47;--gold:#886434;--ink:#2b2226;--line:#e4dccb}
+*{box-sizing:border-box}body{margin:0;background:var(--iv);color:var(--ink);font:15px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--wine);font-weight:600;margin:.2em 0}
+header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:#fff}
+header img{height:38px}header .sp{flex:1}
+button,.btn{font:inherit;border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none}
+.ghost{background:transparent;color:var(--wine)}
+main{max-width:1000px;margin:0 auto;padding:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+#login{max-width:380px;margin:12vh auto;text-align:center}
+input[type=password],input[type=search],select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.err{color:#a3182b;min-height:1.4em}
+.tools{display:flex;gap:10px;margin:14px 0}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:#fbf8f1}.row .n{font-weight:600;flex:1}.row.visto .n{font-weight:400;color:#6d6266}
+.badge{font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid}.red{color:#a3182b;border-color:#a3182b;background:#fdeef0}.minor{color:var(--gold);border-color:var(--gold)}
+.meta{font-size:13px;color:#6d6266}.empty{text-align:center;padding:40px;color:#6d6266}
+dl{display:grid;grid-template-columns:220px 1fr;gap:6px 14px;margin:0}dt{color:#6d6266}dd{margin:0;white-space:pre-wrap}
+section.s{margin:14px 0;padding-top:8px;border-top:1px solid var(--line)}
+.alert{background:#fdeef0;border:1px solid #a3182b;color:#a3182b;border-radius:10px;padding:10px 14px;margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:640px){dl{grid-template-columns:1fr}dt{font-weight:600;margin-top:6px}}
+@media print{header,.tools,.noprint{display:none!important}body{background:#fff}.card{border:0}}
+</style></head><body>
+<div id="login" class="card"><img src="logo.svg" alt="" style="height:56px"><h1>Painel de pré-consultas</h1><p class="meta">Acesso restrito ao Dr. Daniel Bastos.</p>
+<form id="lf"><input type="password" id="pw" autocomplete="current-password" placeholder="Senha" required><p class="err" id="lerr"></p><button type="submit">Entrar</button></form></div>
+<div id="app" hidden>
+<header><img src="logo.svg" alt=""><h2 style="margin:0">Pré-consultas</h2><span class="sp"></span><button class="ghost" id="reload">Atualizar</button><button class="ghost" id="logout">Sair</button></header>
+<main>
+<div id="listv"><div class="tools"><input type="search" id="q" placeholder="Buscar por nome"><select id="form" style="max-width:220px"><option value="pre-consulta">Pré-consulta</option><option value="agendamento">Agendamentos</option></select></div>
+<p class="err" id="aerr"></p><div class="card" style="padding:0" id="list"></div></div>
+<div id="detv" hidden><div class="tools noprint"><button class="ghost" id="back">← Voltar</button><button id="print">Imprimir / salvar PDF</button></div><div class="card" id="det"></div></div>
+</main></div>
+<script>
+(function(){
+var API='/.netlify/functions/painel-api',items=[],curForm='pre-consulta';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var SECTIONS=[
+['Identificação',[['nome','Nome'],['nascimento','Nascimento'],['cpf','CPF'],['idade_calculada','Idade'],['sexo','Sexo'],['email','E-mail'],['whatsapp','WhatsApp'],['cep','CEP'],['rua_numero','Rua e número'],['complemento','Complemento'],['bairro','Bairro'],['cidade_uf','Cidade/UF'],['empresa','Empresa'],['responsavel_nome','Responsável'],['responsavel_telefone','Telefone do responsável']]],
+['Consulta',[['data_consulta','Data'],['hora_consulta','Horário'],['tipo_consulta','Tipo']]],
+['Motivo da consulta',[['motivo','Motivo'],['perguntas_ao_medico','Perguntas ao médico']]],
+['Sintomas atuais',[['inicio_sintomas','Início'],['piora_melhora','Piora / melhora'],['tem_dor','Sente dor'],['dor_0a10','Dor (0–10)'],['sinais_agora','Sinais de alerta agora'],['sinais_alerta_marcados','Sinais de alerta marcados']]],
+['Histórico de saúde',[['doenca','Doença diagnosticada'],['doencas_quais','Quais'],['cirurgias_internacoes','Cirurgias / internações']]],
+['Medicamentos e alergias',[['medicamentos','Medicamentos'],['alergia','Alergia'],['alergia_detalhe','Detalhe']]],
+['Hábitos de vida',[['fuma','Fuma'],['alcool','Álcool'],['gravidez','Gravidez']]],
+['Preparação para a chamada',[['preparacao','Preparação']]],
+['Consentimento',[['consentimento_telemedicina','Telemedicina'],['consentimento_lgpd','LGPD']]]];
+var HIDE={'form-name':1,referrer:1,anexo:1,ip:1,user_agent:1};
+function v(x){if(x==null)return'';if(Array.isArray(x))return x.join(', ');if(typeof x==='object')return x.filename||x.url||JSON.stringify(x);return String(x)}
+function redFlag(d){var s=v(d.sinais_alerta_marcados)||v(d.sinais_agora);return !!s&&!/^(n[aã]o|nenhum)/i.test(s.trim())}
+function minor(d){var a=parseInt(d.idade_calculada,10);return (!isNaN(a)&&a<18)||!!v(d.responsavel_nome)}
+function fdate(s){try{return new Date(s).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})}catch(e){return s}}
+function seen(){try{return JSON.parse(localStorage.getItem('painel_visto')||'{}')}catch(e){return{}}}
+function markSeen(id){var s=seen();s[id]=1;localStorage.setItem('painel_visto',JSON.stringify(s))}
+function render(){var q=$('q').value.trim().toLowerCase(),s=seen();
+ var l=items.filter(function(i){return !q||v(i.data.nome).toLowerCase().indexOf(q)>-1});
+ if(!l.length){$('list').innerHTML='<div class="empty">'+(items.length?'Nenhuma ficha encontrada para essa busca.':'Nenhuma ficha recebida ainda.')+'</div>';return}
+ $('list').innerHTML=l.map(function(i){var d=i.data;return '<div class="row'+(s[i.id]?' visto':'')+'" data-id="'+esc(i.id)+'" tabindex="0"><span class="n">'+esc(v(d.nome)||'(sem nome)')+'</span>'+(redFlag(d)?'<span class="badge red">Sinal de alerta</span>':'')+(minor(d)?'<span class="badge minor">Menor</span>':'')+'<span class="meta">Consulta: '+esc(v(d.data_consulta)+' '+v(d.hora_consulta))+'<br>Recebida: '+esc(fdate(i.created_at))+'</span></div>'}).join('');}
+function open(id){var it=items.filter(function(i){return i.id===id})[0];if(!it)return;markSeen(id);var d=it.data,used={},h='<h1>'+esc(v(d.nome)||'(sem nome)')+'</h1><p class="meta">Recebida em '+esc(fdate(it.created_at))+'</p>';
+ if(redFlag(d))h+='<div class="alert">Paciente marcou sinal de alerta: '+esc(v(d.sinais_alerta_marcados)||v(d.sinais_agora))+'</div>';
+ if(minor(d))h+='<div class="alert" style="color:var(--gold);border-color:var(--gold);background:#fbf6ec">Menor de idade — responsável: '+esc(v(d.responsavel_nome))+'</div>';
+ SECTIONS.forEach(function(sec){var rows=sec[1].filter(function(f){used[f[0]]=1;return v(d[f[0]])!==''});if(!rows.length)return;h+='<section class="s"><h3>'+sec[0]+'</h3><dl>'+rows.map(function(f){return '<dt>'+f[1]+'</dt><dd>'+esc(v(d[f[0]]))+'</dd>'}).join('')+'</dl></section>'});
+ var other=Object.keys(d).filter(function(k){return !used[k]&&!HIDE[k]&&v(d[k])!==''});
+ if(other.length)h+='<section class="s"><h3>Outros campos</h3><dl>'+other.map(function(k){return '<dt>'+esc(k)+'</dt><dd>'+esc(v(d[k]))+'</dd>'}).join('')+'</dl></section>';
+ if(d.anexo&&v(d.anexo))h+='<section class="s"><h3>Anexo</h3><a class="btn noprint" target="_blank" rel="noopener" href="'+API+'?action=file&id='+encodeURIComponent(it.id)+'&field=anexo">Abrir anexo</a></section>';
+ $('det').innerHTML=h;$('listv').hidden=true;$('detv').hidden=false;window.scrollTo(0,0)}
+function load(){ $('aerr').textContent='';$('list').innerHTML='<div class="empty">Carregando…</div>';
+ return fetch(API+'?action=list&form='+curForm,{credentials:'same-origin',cache:'no-store'}).then(function(r){if(r.status===401){show(false);throw 0}return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})
+ .then(function(j){items=j.items||[];show(true);render()}).catch(function(e){if(e){$('aerr').textContent='Erro ao carregar: '+e.message;$('list').innerHTML=''}})}
+function show(on){$('login').hidden=on;$('app').hidden=!on}
+window.__painelRender=function(arr){items=arr;show(true);render()};window.__painelOpen=open;
+$('lf').onsubmit=function(e){e.preventDefault();$('lerr').textContent='Verificando…';
+ fetch(API+'?action=login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('pw').value})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Erro');$('pw').value='';$('lerr').textContent='';return load()})}).catch(function(e){$('lerr').textContent=e.message})};
+$('logout').onclick=function(){fetch(API+'?action=logout',{method:'POST',credentials:'same-origin'}).then(function(){items=[];$('list').innerHTML='';$('det').innerHTML='';show(false)})};
+$('reload').onclick=load;$('q').oninput=render;$('form').onchange=function(){curForm=this.value;load()};
+$('back').onclick=function(){$('detv').hidden=true;$('listv').hidden=false;$('det').innerHTML='';render()};$('print').onclick=function(){window.print()};
+$('list').onclick=function(e){var r=e.target.closest('.row');if(r)open(r.dataset.id)};
+$('list').onkeydown=function(e){if(e.key==='Enter'){var r=e.target.closest('.row');if(r)open(r.dataset.id)}};
+fetch(API+'?action=list&form='+curForm,{credentials:'same-origin',cache:'no-store'}).then(function(r){if(r.ok)load()});
+})();
+</script></body></html>
