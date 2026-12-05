@@ -1,13 +1,9 @@
-functionsDirectory = "/workspace/agenda-novo/agenda-dr-daniel/netlify/functions"
-functionsDirectoryOrigin = "config"
 headersOrigin = "config"
 plugins = []
 redirects = []
 
 [build]
-publish = "/workspace/agenda-novo/agenda-dr-daniel"
-publishOrigin = "config"
-functions = "/workspace/agenda-novo/agenda-dr-daniel/netlify/functions"
+publish = "."
 
   [build.environment]
 
@@ -24,6 +20,7 @@ functions = "/workspace/agenda-novo/agenda-dr-daniel/netlify/functions"
   [build.services]
 
 [functions]
+directory = "netlify/functions"
 
   [functions."*"]
 
